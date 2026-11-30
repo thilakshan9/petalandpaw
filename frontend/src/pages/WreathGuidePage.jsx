@@ -228,7 +228,7 @@ export default function WreathGuidePage() {
         </header>
 
         {/* Progress tracker */}
-        <div className="sticky top-[72px] sm:top-20 z-20 mb-6 sm:mb-8" data-testid="wreath-progress">
+        <div className="sticky top-[68px] z-20 mb-6 sm:mb-8" data-testid="wreath-progress">
           <div className="rounded-2xl bg-white/90 backdrop-blur-md border border-[#E5E0D6]/70 shadow-[0_8px_24px_-18px_rgba(44,44,44,0.35)] px-5 sm:px-6 py-3.5 sm:py-4">
             <div className="flex items-center justify-between gap-4 mb-2.5">
               <span className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] font-semibold text-[#2C2C2C]">

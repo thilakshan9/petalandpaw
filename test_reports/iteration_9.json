@@ -1,0 +1,25 @@
+{
+  "summary": "Frontend-only test of /wreath-guide (desktop 1920x1080 and mobile 390x844). All requested features PASS. Videos: there are 15 mp4 files (the brief said 14 but listed 15); every one returns 206 video/mp4 through the public URL. Checking the files directly, each has only a 'vide' handler (no 'soun' track), is 720x1280 and has moov before mdat (faststart). In the browser all 15 videos load (readyState>=2, videoWidth 720) and play. webkitAudioDecodedByteCount stayed 0 for all of them. Setting muted=false was set back to muted=true by onVolumeChange. Step 3 has exactly one video (step3-foliage-v2.mp4). Step 4 has 2 videos on the same row: 'Finish the circle' (step4-finish.mp4) and 'Pin it' (step4-pin.mp4). Baubles and Orange Slices each show 2 videos side by side, on desktop and mobile. Step 1 is open by default and the triggers open and close steps. Header ticks: aria-checked toggles, the tick does not open the step, the count shows 'X of 6 steps' and the right segment fills. 'Done, next step' closes the current step and opens the next one. Undo works. Decoration ticks update 'X of 5 ready'. Progress is saved in localStorage and survives a reload. Reset clears everything and then hides itself. Completing all 6 steps shows the banner 'Your wreath is complete!' and the header says 'Wreath complete!'. The progress bar sticks right under the navbar (navbar bottom 64px, bar top 72px on mobile). No horizontal overflow at 390px (scrollWidth 390).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/wreath-guide sticky progress bar", "issues": ["Cosmetic: there is an 8px gap between the navbar bottom and the sticky progress card (top-[72px] vs a ~64px navbar on mobile), so scrolling content shows through that gap. Could use top-16 on mobile."]},
+      {"screen": "/wreath-guide 2-column videos on mobile", "issues": ["Cosmetic: the ~146px-wide videos get Chrome's compact controls with a ⋮ overflow menu. The mute control stays disabled because the files have no audio track, so there is no way to get sound."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": ["None required. Optional: close the 8px gap above the sticky progress bar on mobile."],
+  "critical_code_review_comments": [
+    "WreathGuidePage.jsx (368 lines) is clean. Data is driven by the STEPS array, and every interactive element has a data-testid.",
+    "Silence is guaranteed at the file level (no audio track), so the onVolumeChange re-mute is only a backup.",
+    "completeAndNext uses a fixed 260ms setTimeout before scrollIntoView. It works, but a timing-based scroll can be fragile if the accordion animation duration changes."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A", "frontend": "100%"},
+  "seed_data_creation": "None. Only localStorage progress was changed in the test browser, and it was reset afterwards.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "Public page, no auth. Test IDs: wreath-step-N, -trigger, -tick, -complete, -undo, -video-K; decoration-trigger/tick-<id>; decoration-<id>-video-K; wreath-progress, wreath-progress-count, wreath-progress-reset, decorations-progress, wreath-complete-banner. localStorage key: pp_wreath_guide_progress. ffprobe isn't installed; the audio track check was done by parsing the mp4 'hdlr' boxes with Python."
+}
