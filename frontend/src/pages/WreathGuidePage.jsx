@@ -348,6 +348,30 @@ export default function WreathGuidePage() {
               </span>
               <p className="font-['Playfair_Display'] text-2xl sm:text-3xl text-[#2C2C2C] mb-2">Your wreath is complete!</p>
               <p className="text-sm font-light text-[#6B7280]">Beautiful work. Hang it up and enjoy it with the whole family, pets included.</p>
+
+              <div className="mt-7 pt-7 border-t border-[#2E5D3F]/15 max-w-md mx-auto" data-testid="wreath-review-prompt">
+                <div className="flex justify-center gap-[3px] mb-3" aria-hidden="true">
+                  {[0, 1, 2, 3, 4].map((i) => (
+                    <span key={i} className="w-6 h-6 bg-[#00B67A] flex items-center justify-center">
+                      <svg viewBox="0 0 24 24" className="w-[72%] h-[72%] text-white"><path fill="currentColor" d="M12 1.5l2.76 7.6h8.04l-6.5 4.73 2.48 7.67L12 16.77l-6.78 4.73 2.48-7.67-6.5-4.73h8.04z" /></svg>
+                    </span>
+                  ))}
+                </div>
+                <p className="font-['Playfair_Display'] text-lg sm:text-xl text-[#2C2C2C] mb-1.5">How did your wreath turn out?</p>
+                <p className="text-sm font-light text-[#6B7280] mb-5">
+                  We&apos;re a small business and every review helps other pet owners find us. It only takes a minute.
+                </p>
+                <a
+                  href="https://uk.trustpilot.com/evaluate/petalandpaw.co.uk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center rounded-full bg-[#191919] text-white hover:bg-[#191919]/90 px-7 py-3.5 text-[11px] uppercase tracking-[0.18em] transition-all hover:scale-105"
+                  data-testid="wreath-review-btn"
+                >
+                  <svg viewBox="0 0 24 24" className="w-4 h-4 mr-2 text-[#00B67A]" aria-hidden="true"><path fill="currentColor" d="M12 1.5l2.76 7.6h8.04l-6.5 4.73 2.48 7.67L12 16.77l-6.78 4.73 2.48-7.67-6.5-4.73h8.04z" /></svg>
+                  Review us on Trustpilot
+                </a>
+              </div>
             </div>
           ) : (
             <p className="font-['Playfair_Display'] text-xl sm:text-2xl text-[#2C2C2C] mb-2">Enjoy your wreath!</p>
