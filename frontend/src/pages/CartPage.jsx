@@ -38,6 +38,8 @@ export default function CartPage() {
 
   const delivery = total >= 50 ? 0 : 5.99;
   const finalTotal = total + delivery;
+  const isSoldOut = (i) => (i.product_id || "").startsWith("wreath_kit");
+  const hasSoldOut = items.some(isSoldOut);
 
   const getDeliveryDate = () => {
     if (deliveryDate) return toIsoDate(deliveryDate);
@@ -61,11 +63,15 @@ export default function CartPage() {
         fullName,
         contactEmail,
       });
-    } catch { toast.error("Failed to create checkout session."); }
+    } catch (err) { toast.error(err?.message || "Failed to create checkout session."); }
   };
 
   const handleCheckout = () => {
     if (items.length === 0) return;
+    if (hasSoldOut) {
+      toast.error("The Wreath Making Kit is sold out. Please remove it from your basket to continue.");
+      return;
+    }
     const finalDeliveryDate = getDeliveryDate();
     if (!finalDeliveryDate) {
       toast.error("Please choose a delivery date.");
@@ -143,6 +149,11 @@ export default function CartPage() {
                 <div className="flex-1 min-w-0">
                   <h3 className="font-['Playfair_Display'] text-lg font-medium text-[#2C2C2C] truncate">{item.name}</h3>
                   <p className="text-sm font-light text-[#6B7280] mt-1">£{item.price.toFixed(2)} each</p>
+                  {isSoldOut(item) && (
+                    <span className="inline-flex items-center gap-1 mt-1.5 text-[11px] uppercase tracking-widest font-semibold px-2.5 py-0.5 rounded-full bg-[#2C2C2C] text-white" data-testid={`cart-sold-out-tag-${item.product_id}`}>
+                      Sold out
+                    </span>
+                  )}
                   {item.theme && (
                     <span className="inline-flex items-center gap-1 mt-1.5 text-[11px] font-medium px-2 py-0.5 rounded-full" style={{ background: item.theme === "christmas" ? "rgba(46,93,63,0.1)" : "rgba(107,78,113,0.1)", color: item.theme === "christmas" ? "#1E3D2A" : "#4A3550" }} data-testid={`cart-halloween-tag-${item.product_id}`}>
                       {item.theme === "christmas" ? "🎄 Christmas" : "🎃 Halloween"}{item.season_date ? ` · deliver ${item.season_date}` : ""}
@@ -266,7 +277,12 @@ export default function CartPage() {
                 </div>
               </div>
               {total < 50 && <p className="text-xs font-light text-[#8DA399]">Add £{(50 - total).toFixed(2)} more for free delivery</p>}
-              <Button onClick={handleCheckout} className="rounded-full bg-[#2C2C2C] text-[#FAF9F6] hover:bg-[#2C2C2C]/90 px-8 py-6 text-sm uppercase tracking-widest transition-all hover:scale-105 w-full" data-testid="checkout-btn">
+              {hasSoldOut && (
+                <p className="text-sm font-light text-[#A65A57] bg-[#A65A57]/10 border border-[#A65A57]/20 rounded-xl px-4 py-3" data-testid="cart-sold-out-warning">
+                  The Wreath Making Kit is sold out. Please remove it from your basket to check out.
+                </p>
+              )}
+              <Button onClick={handleCheckout} disabled={hasSoldOut} className="rounded-full bg-[#2C2C2C] text-[#FAF9F6] hover:bg-[#2C2C2C]/90 px-8 py-6 text-sm uppercase tracking-widest transition-all hover:scale-105 w-full disabled:hover:scale-100" data-testid="checkout-btn">
                 Checkout <ArrowRight size={14} className="ml-2" />
               </Button>
               <Link to="/subscriptions" className="block text-center text-sm font-light text-[#6B7280] hover:text-[#2C2C2C] transition-colors" data-testid="continue-shopping-link">Continue Shopping</Link>

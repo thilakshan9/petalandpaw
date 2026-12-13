@@ -144,3 +144,6 @@ URL format: `https://lh3.googleusercontent.com/d/{FILE_ID}=w{WIDTH}`
 ### Wreath Kit Sold Out (Dec 2026)
 - /wreath-kit: "Low Stock" badge replaced with "Sold Out"; quantity stepper + Buy Now replaced by a disabled "Sold Out" button and a short note (UI only — backend checkout untouched).
 - Homepage wreath kit welcome pop-up removed; `WreathKitWelcomeDialog.jsx` deleted (it was only used on the homepage).
+- Old baskets blocked: backend `/api/orders/checkout` returns 400 for any `wreath_kit*` item while `WREATH_KIT_SOLD_OUT = True` (server.py, flip to False to restock). CartPage shows a "Sold out" tag on the item, a warning, and disables Checkout until it's removed.
+- Kit page now has an "Already have a kit?" card linking to /wreath-guide.
+- Env note: backend crashed on start due to mismatched starlette (1.10) — fixed by reinstalling requirements.txt (starlette 0.37.2).

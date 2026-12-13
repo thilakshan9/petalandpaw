@@ -970,12 +970,16 @@ async def save_bouquet(req: StepBouquetRequest):
 WREATH_KIT_ID = "wreath_kit"
 WREATH_KIT_PRICE = 35.00
 WREATH_PET_TOY_PRICE = 8.99
+# Wreath kits are sold out for the season; flip to False when restocked.
+WREATH_KIT_SOLD_OUT = True
 
 @api_router.post("/orders/checkout")
 async def create_checkout(req: CheckoutRequest, request: Request, background_tasks: BackgroundTasks, customer=Depends(get_optional_customer)):
     buyer_email = customer["email"] if customer else req.customer_email.strip()
     if not customer and not buyer_email:
         raise HTTPException(status_code=400, detail="An email address is required to check out.")
+    if WREATH_KIT_SOLD_OUT and any(i.product_id.startswith(WREATH_KIT_ID) for i in req.items):
+        raise HTTPException(status_code=400, detail="Sorry, the Wreath Making Kit is sold out. Please remove it from your basket to continue.")
     total = 0.0
     validated_items = []
     for item in req.items:
