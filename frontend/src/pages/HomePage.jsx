@@ -1,31 +1,16 @@
-import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ShieldCheck, Leaf, Truck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
-import WreathKitWelcomeDialog from "@/components/WreathKitWelcomeDialog";
 import TrustpilotReviews from "@/components/TrustpilotReviews";
 import { useScrollReveal } from "@/hooks/use-scroll-reveal";
 
-let welcomeShownThisLoad = false;
-
 export default function HomePage() {
-  const [welcomeOpen, setWelcomeOpen] = useState(false);
   useScrollReveal();
-
-  useEffect(() => {
-    if (welcomeShownThisLoad) return undefined;
-    const timer = setTimeout(() => {
-      welcomeShownThisLoad = true;
-      setWelcomeOpen(true);
-    }, 1000);
-    return () => clearTimeout(timer);
-  }, []);
 
   return (
     <div>
       <SEOHead title="Home" description="Non-toxic floral arrangements for the modern, conscious home." image="https://lh3.googleusercontent.com/d/17eTVpte-bc4RkhtYq0-WlCXYnI6DTILz=w1200" />
-      <WreathKitWelcomeDialog open={welcomeOpen} onOpenChange={setWelcomeOpen} />
 
       {/* Full-Width Hero */}
       <section className="relative h-[60vh] sm:h-[70vh] md:h-[85vh] min-h-[420px] md:min-h-[600px] overflow-hidden" data-testid="hero-section">

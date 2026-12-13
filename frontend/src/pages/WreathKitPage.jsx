@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Minus, Plus, ArrowRight, Leaf, Gift, BookOpen } from "lucide-react";
+import { ArrowRight, Leaf, Gift, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
@@ -48,7 +48,7 @@ export default function WreathKitPage() {
   const { customer } = useCustomerAuth();
   const navigate = useNavigate();
   const [savedDetails] = useState(readReturnDetails);
-  const [quantity, setQuantity] = useState(1);
+  const [quantity] = useState(1);
   const [paymentOpen, setPaymentOpen] = useState(false);
   const [choiceOpen, setChoiceOpen] = useState(false);
   const [deliveryDate, setDeliveryDate] = useState(savedDetails.deliveryDate || "");
@@ -157,43 +157,26 @@ export default function WreathKitPage() {
             </div>
             <div className="mb-8">
               <span
-                className="inline-flex items-center gap-1.5 bg-[#DC2626] text-white text-[11px] sm:text-xs uppercase tracking-widest font-semibold px-4 py-1.5 rounded-full shadow-sm"
-                data-testid="wreath-kit-low-stock"
+                className="inline-flex items-center gap-1.5 bg-[#2C2C2C] text-white text-[11px] sm:text-xs uppercase tracking-widest font-semibold px-4 py-1.5 rounded-full shadow-sm"
+                data-testid="wreath-kit-sold-out-badge"
               >
                 <span className="w-1.5 h-1.5 rounded-full bg-white/90" aria-hidden="true"></span>
-                Low Stock
+                Sold Out
               </span>
             </div>
 
-            <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-              <div className="flex items-center border border-[#E5E0D6] rounded-full w-fit" data-testid="wreath-kit-quantity">
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                  className="p-3 hover:bg-[#F2F0EB] rounded-l-full transition-colors"
-                  aria-label="Decrease quantity"
-                  data-testid="wreath-kit-decrease"
-                >
-                  <Minus size={14} />
-                </button>
-                <span className="w-10 text-center text-sm text-[#2C2C2C]" data-testid="wreath-kit-quantity-value">{quantity}</span>
-                <button
-                  type="button"
-                  onClick={() => setQuantity((q) => q + 1)}
-                  className="p-3 hover:bg-[#F2F0EB] rounded-r-full transition-colors"
-                  aria-label="Increase quantity"
-                  data-testid="wreath-kit-increase"
-                >
-                  <Plus size={14} />
-                </button>
-              </div>
+            <div className="flex flex-col gap-3">
               <Button
-                onClick={() => setChoiceOpen(true)}
-                className="rounded-full bg-[#2C2C2C] text-[#FAF9F6] hover:bg-[#2C2C2C]/90 px-8 py-6 text-sm uppercase tracking-widest transition-all hover:scale-105 flex-1"
-                data-testid="wreath-kit-buy-now-btn"
+                disabled
+                aria-disabled="true"
+                className="rounded-full bg-[#D1CCC2] text-[#6B7280] px-8 py-6 text-sm uppercase tracking-widest cursor-not-allowed disabled:opacity-100 w-full sm:w-auto"
+                data-testid="wreath-kit-sold-out-btn"
               >
-                Buy Now <ArrowRight size={14} className="ml-2" />
+                Sold Out
               </Button>
+              <p className="text-sm font-light text-[#6B7280]" data-testid="wreath-kit-sold-out-note">
+                Our wreath kits have sold out for this season. Thank you so much for your support!
+              </p>
             </div>
             <Link
               to="/cart"

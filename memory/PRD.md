@@ -140,3 +140,7 @@ URL format: `https://lh3.googleusercontent.com/d/{FILE_ID}=w{WIDTH}`
 - Full step-by-step guide: 6 accordion steps (title, description, videos); Step 5 has nested decoration accordions (Bells, Baubles 2 ways, Orange Slices 2 ways, Mini Bows, Pine Cones); 2-way options shown side by side.
 - Videos downloaded from owner's Google Drive, audio track stripped with ffmpeg (-an), compressed to 720x1280 H.264, served from frontend/public/videos/wreath-guide/ (45MB). Muted + silent; no sound can be restored.
 - Step 3 = step3-foliage-v2.mp4 (Drive 1R5TF6...); Step 4 = step4-finish.mp4 (Drive 1V61...) + step4-pin.mp4. Progress ticks per step + per decoration saved in localStorage (pp_wreath_guide_progress).
+
+### Wreath Kit Sold Out (Dec 2026)
+- /wreath-kit: "Low Stock" badge replaced with "Sold Out"; quantity stepper + Buy Now replaced by a disabled "Sold Out" button and a short note (UI only — backend checkout untouched).
+- Homepage wreath kit welcome pop-up removed; `WreathKitWelcomeDialog.jsx` deleted (it was only used on the homepage).
