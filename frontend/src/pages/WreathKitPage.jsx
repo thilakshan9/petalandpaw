@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { ArrowRight, Leaf, Gift, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -178,27 +178,6 @@ export default function WreathKitPage() {
                 Our wreath kits have sold out for this season. Thank you so much for your support!
               </p>
             </div>
-            <Link
-              to="/wreath-guide"
-              className="group mt-6 flex items-center gap-4 bg-white border border-[#E5E0D6] rounded-2xl p-4 sm:p-5 hover:border-[#8DA399] hover:shadow-sm transition-all"
-              data-testid="wreath-kit-guide-link"
-            >
-              <span className="w-11 h-11 rounded-full bg-[#8DA399]/10 text-[#8DA399] flex items-center justify-center flex-shrink-0">
-                <BookOpen size={18} />
-              </span>
-              <span className="flex-1 min-w-0">
-                <span className="block font-['Playfair_Display'] text-lg font-medium text-[#2C2C2C]">Already have a kit?</span>
-                <span className="block text-sm font-light text-[#6B7280]">Follow our step-by-step wreath guide, with videos for every step.</span>
-              </span>
-              <ArrowRight size={16} className="text-[#2C2C2C] flex-shrink-0 transition-transform group-hover:translate-x-1" />
-            </Link>
-            <Link
-              to="/cart"
-              className="inline-flex items-center gap-2 mt-4 text-sm font-light text-[#6B7280] hover:text-[#2C2C2C] transition-colors"
-              data-testid="wreath-kit-view-basket-link"
-            >
-              View basket <ArrowRight size={12} />
-            </Link>
 
             <section className="mt-10 pt-10 border-t border-[#E5E0D6]" data-testid="wreath-kit-included">
               <h2 className="font-['Playfair_Display'] text-xl sm:text-2xl font-medium text-[#2C2C2C] mb-5">What's Included</h2>
